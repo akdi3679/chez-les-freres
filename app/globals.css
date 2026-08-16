@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --color-bg: #0a0806;
+  --color-bg-elevated: #14110e;
+  --color-surface: #1a1612;
+  --color-surface-hover: #241f19;
+
+  --color-cream: #faf3e7;
+  --color-muted: rgba(250, 243, 231, 0.6);
+  --color-subtle: rgba(250, 243, 231, 0.35);
+
+  --color-primary: #ff5a1f;
+  --color-primary-hover: #ff7849;
+  --color-primary-muted: rgba(255, 90, 31, 0.12);
+
+  --color-gold: #f5b841;
+  --color-gold-muted: rgba(245, 184, 65, 0.15);
+
+  --color-border: rgba(250, 243, 231, 0.08);
+  --color-border-hover: rgba(250, 243, 231, 0.15);
+
+  --font-display: "Bricolage Grotesque", -apple-system, sans-serif;
+  --font-body: "Inter", -apple-system, sans-serif;
+
+  --shadow-glow: 0 0 40px rgba(255, 90, 31, 0.4);
+}
+
+/* ⚠️ NO manual `* { margin:0; padding:0 }` reset here.
+   Tailwind preflight already does it correctly inside @layer base. */
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: var(--font-body);
+  background-color: var(--color-bg);
+  color: var(--color-cream);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-display);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.02em;
+}
+
+.container {
+  width: 100%;
+  max-width: 1400px;
+  margin-inline: auto;
+  padding-inline: 1.5rem;
+}
+
+@keyframes slide-up {
+  from { opacity: 0; transform: translateY(30px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-slide-up {
+  animation: slide-up 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+/* Scrolling marquee band */
+
+/* Marquee — UNE SEULE règle, sans conflit */
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.marquee-track {
+  animation: marquee 90s linear infinite;
+  will-change: transform;
+}
+/* Slow zoom on hero image */
+@keyframes slow-zoom {
+  from { transform: scale(1); }
+  to { transform: scale(1.08); }
+}
+.animate-slow-zoom {
+  animation: slow-zoom 14s ease-out forwards;
+}
+
+/* Number count-up feel (fade) */
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-in {
+  animation: fade-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+@keyframes commander-slide {
+  from { transform: translateY(70%); opacity: 0; filter: blur(2px); }
+  to   { transform: translateY(0);    opacity: 1; filter: blur(0); }
+}
+.commander-slide {
+  display: inline-block;
+  animation: commander-slide 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
