@@ -73,14 +73,15 @@ export default function Home() {
   </div>
 
   {/* BADGE HALAL — en bas à droite, hors du flux de contenu */}
-  <div className="absolute bottom-8 right-8 z-10 md:bottom-12 md:right-12">
-    <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gold/15 backdrop-blur-md border border-gold/40">
-      <Flame size={16} className="text-gold" />
-      <span className="text-gold text-sm font-bold tracking-widest uppercase">
-        100% Halal · Depuis {brand.since}
-      </span>
-    </div>
+ {/* BADGE HALAL — visible seulement sur desktop */}
+<div className="hidden md:block absolute bottom-8 right-8 z-10 md:bottom-12 md:right-12">
+  <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gold/15 backdrop-blur-md border border-gold/40">
+    <Flame size={16} className="text-gold" />
+    <span className="text-gold text-sm font-bold tracking-widest uppercase">
+      100% Halal · Depuis {brand.since}
+    </span>
   </div>
+</div>
 </section>
 
       {/* ══════════════ INFINITE MARQUEE ══════════════ */}
@@ -229,53 +230,57 @@ export default function Home() {
           </div>
 
           <div className="grid lg:grid-cols-2 gap-8">
-            {locations.map((loc) => (
-              <div key={loc.slug} className="relative p-10 rounded-3xl bg-surface border border-border hover:border-primary/50 transition-all duration-300 overflow-hidden">
-                {loc.highlight && (
-                  <div className="absolute top-8 right-8 px-4 py-2 rounded-full bg-gold/15 border border-gold/30">
-                    <span className="text-gold text-sm font-bold">{loc.highlight}</span>
-                  </div>
-                )}
+  {locations.map((loc) => (
+    <div key={loc.slug} className="relative p-10 rounded-3xl bg-surface border border-border hover:border-primary/50 transition-all duration-300 overflow-hidden">
+      {/* Badge highlight dans le flux normal, pas absolute */}
+      {loc.highlight && (
+        <div className="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-gold/15 border border-gold/30 mb-6">
+          <span className="text-gold text-sm font-bold">{loc.highlight}</span>
+        </div>
+      )}
 
-                <div className="flex items-center gap-4 mb-8">
-                  <div className="w-14 h-14 rounded-2xl bg-primary/15 flex items-center justify-center">
-                    <MapPin size={26} className="text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="text-3xl font-extrabold">{loc.city}</h3>
-                    <p className="text-muted text-sm">Depuis {loc.since}</p>
-                  </div>
-                </div>
+      <div className="flex items-center gap-4 mb-8">
+        <div className="w-14 h-14 rounded-2xl bg-primary/15 flex items-center justify-center">
+          <MapPin size={26} className="text-primary" />
+        </div>
+        <div>
+          <h3 className="text-3xl font-extrabold">{loc.city}</h3>
+          <p className="text-muted text-sm">Depuis {loc.since}</p>
+        </div>
+      </div>
 
-                <div className="space-y-4 mb-9">
-                  <div className="flex items-start gap-3">
-                    <Clock size={18} className="text-primary flex-shrink-0 mt-1" />
-                    <div>
-                      {loc.hours.map((h, i) => (
-                        <p key={i} className="text-muted text-sm">{h.days} · {h.time}</p>
-                      ))}
-                    </div>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Phone size={18} className="text-primary flex-shrink-0" />
-                    <a href={`tel:${loc.phone}`} className="text-cream font-bold hover:text-primary transition-colors">{loc.phoneDisplay}</a>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <MapPin size={18} className="text-primary flex-shrink-0" />
-                    <p className="text-muted text-sm">{loc.address}</p>
-                  </div>
-                </div>
-
-                <div className="flex flex-wrap gap-3">
-                  <Button href={loc.maps} variant="primary" size="md" icon={<MapPin size={18} />}>Itinéraire</Button>
-                  <Button href={`tel:${loc.phone}`} variant="secondary" size="md" icon={<Phone size={18} />}>Appeler</Button>
-                  <Link href={`/${loc.slug}`} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-cream font-semibold hover:text-primary transition-colors">
-                    Détails <ArrowRight size={18} />
-                  </Link>
-                </div>
-              </div>
+      {/* reste inchangé */}
+      <div className="space-y-4 mb-9">
+        <div className="flex items-start gap-3">
+          <Clock size={18} className="text-primary flex-shrink-0 mt-1" />
+          <div>
+            {loc.hours.map((h, i) => (
+              <p key={i} className="text-muted text-sm">{h.days} · {h.time}</p>
             ))}
           </div>
+        </div>
+        <div className="flex items-center gap-3">
+          <Phone size={18} className="text-primary flex-shrink-0" />
+          <a href={`tel:${loc.phone}`} className="text-cream font-bold hover:text-primary transition-colors">
+            {loc.phoneDisplay}
+          </a>
+        </div>
+        <div className="flex items-center gap-3">
+          <MapPin size={18} className="text-primary flex-shrink-0" />
+          <p className="text-muted text-sm">{loc.address}</p>
+        </div>
+      </div>
+
+      <div className="flex flex-wrap gap-3">
+        <Button href={loc.maps} variant="primary" size="md" icon={<MapPin size={18} />}>Itinéraire</Button>
+        <Button href={`tel:${loc.phone}`} variant="secondary" size="md" icon={<Phone size={18} />}>Appeler</Button>
+        <Link href={`/${loc.slug}`} className="inline-flex items-center gap-2 px-6 py-3 rounded-xl text-cream font-semibold hover:text-primary transition-colors">
+          Détails <ArrowRight size={18} />
+        </Link>
+      </div>
+    </div>
+  ))}
+</div>
         </div>
       </section>
 
