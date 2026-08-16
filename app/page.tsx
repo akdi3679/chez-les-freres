@@ -92,7 +92,7 @@ export default function Home() {
   </div>
 </section>
       {/* ══════════════ INFINITE MARQUEE ══════════════ */}
-   <div className="border-y border-border bg-primary py-4 overflow-hidden">
+ <div className="border-y border-border bg-primary py-4 overflow-hidden">
   <Marquee speed={60}>
     {marqueeItems.map((item, i) => (
       <span key={i} className="flex items-center gap-3 text-bg font-bold text-lg uppercase tracking-wide">

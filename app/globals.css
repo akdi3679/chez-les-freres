@@ -71,17 +71,7 @@ h1, h2, h3, h4, h5, h6 {
 }
 /* Scrolling marquee band */
 
-/* Marquee — UNE SEULE règle, sans conflit */
-@keyframes marquee {
-  from { transform: translateX(0); }
-  to { transform: translateX(-50%); }
-}
-.marquee-track {
-  animation-name: marquee;
-  animation-timing-function: linear;
-  animation-iteration-count: infinite;
-  will-change: transform;
-}
+
 /* Slow zoom on hero image */
 @keyframes slow-zoom {
   from { transform: scale(1); }
