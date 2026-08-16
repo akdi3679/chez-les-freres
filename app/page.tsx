@@ -13,24 +13,29 @@ export default function Home() {
     "Portions généreuses", "Viande de qualité", "Frites croustillantes",
     "Service rapide", "Équipe sympa", "Prix raisonnables", "100% Halal",
   ];
+  const HERO_IMAGE = "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1800&q=75&auto=format";
   const years = new Date().getFullYear() - brand.since;
   return (
     <>
       {/* ══════════════ HERO — more top/bottom padding + reliable image ══════════════ */}
+{/* ══════════════ HERO ══════════════ */}
 <section className="relative h-screen flex items-center overflow-hidden">
-  <div className="absolute inset-0 z-0 bg-gradient-to-br from-surface via-bg to-bg">
-   <Image
-      src={"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1800&q=75&auto=format"}
-      alt="Tacos Chez Les Frères"
-      fill
-      sizes="100vw"
-      className="object-cover opacity-60 animate-slow-zoom"
-      priority
-    />
-    <div className="absolute inset-0 bg-gradient-to-t from-bg via-bg/70 to-bg/30" />
-    <div className="absolute inset-0 bg-gradient-to-r from-bg/80 via-bg/30 to-transparent" />
-  </div>
+  {/* Image en background CSS inline avec gradients */}
+  <div
+    className="absolute inset-0 z-0 animate-slow-zoom"
+    style={{
+      backgroundImage: `
+        linear-gradient(to top, rgba(10,8,6,0.95), rgba(10,8,6,0.6) 50%, rgba(10,8,6,0.2)),
+        linear-gradient(to right, rgba(10,8,6,0.8), transparent 60%),
+        url(${HERO_IMAGE})
+      `,
+      backgroundSize: "cover",
+      backgroundPosition: "center",
+      backgroundColor: "var(--color-bg-elevated)",
+    }}
+  />
 
+  {/* Contenu */}
   <div className="container relative z-10 pt-32 pb-24">
     <div className="max-w-3xl animate-slide-up">
       <h1 className="text-5xl md:text-7xl font-extrabold leading-[0.98] mb-6">
@@ -45,6 +50,7 @@ export default function Home() {
         Tacos, kebabs, burgers &amp; fast food halal. Généreux, rapide, comme à la maison.
       </p>
 
+      {/* Boutons */}
       <div className="flex flex-wrap items-center gap-4 mb-10">
         <CommanderButton size="lg" animated={false} />
         <Button href="/carte" variant="secondary" size="lg" icon={<ArrowRight size={18} />}>
@@ -52,37 +58,39 @@ export default function Home() {
         </Button>
       </div>
 
+      {/* Cards location — une seule ligne même sur mobile */}
       <div className="grid grid-cols-2 gap-3">
-  {locations.map((loc) => (
-    <Link
-      key={loc.slug}
-      href={`/${loc.slug}`}
-      className="group flex items-center gap-2 px-3 py-3 rounded-2xl bg-surface/70 backdrop-blur-md border border-border hover:border-primary/60 transition-all duration-300"
-    >
-      <MapPin size={16} className="text-primary flex-shrink-0" />
-      <div className="min-w-0">
-        <p className="font-bold text-sm leading-tight truncate">{loc.city}</p>
-        <p className="text-xs text-muted truncate">{loc.rating} · {loc.reviews}</p>
+        {locations.map((loc) => (
+          <Link
+            key={loc.slug}
+            href={`/${loc.slug}`}
+            className="group flex items-center gap-2 px-3 py-3 rounded-2xl bg-surface/70 backdrop-blur-md border border-border hover:border-primary/60 transition-all duration-300"
+          >
+            <MapPin size={16} className="text-primary flex-shrink-0" />
+            <div className="min-w-0">
+              <p className="font-bold text-sm leading-tight truncate">{loc.city}</p>
+              <p className="text-xs text-muted truncate">{loc.rating} · {loc.reviews}</p>
+            </div>
+            <ArrowRight
+              size={14}
+              className="text-muted group-hover:text-primary group-hover:translate-x-1 transition-all ml-auto flex-shrink-0"
+            />
+          </Link>
+        ))}
       </div>
-      <ArrowRight size={14} className="text-muted group-hover:text-primary group-hover:translate-x-1 transition-all ml-auto flex-shrink-0" />
-    </Link>
-  ))}
-</div>
+
+      {/* Badge HALAL — dans le flux normal, visible partout */}
+      <div className="mt-8 flex justify-start md:justify-end">
+        <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gold/15 backdrop-blur-md border border-gold/40">
+          <Flame size={16} className="text-gold" />
+          <span className="text-gold text-sm font-bold tracking-widest uppercase">
+            100% Halal · Depuis {brand.since}
+          </span>
+        </div>
+      </div>
     </div>
   </div>
-
-
-{/* Badge HALAL — dans le flux normal, visible partout, sans chevauchement */}
-<div className="mt-8 flex justify-start md:justify-end">
-  <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gold/15 backdrop-blur-md border border-gold/40">
-    <Flame size={16} className="text-gold" />
-    <span className="text-gold text-sm font-bold tracking-widest uppercase">
-      100% Halal · Depuis {brand.since}
-    </span>
-  </div>
-</div>
 </section>
-
       {/* ══════════════ INFINITE MARQUEE ══════════════ */}
     <div className="border-y border-border bg-primary py-4 overflow-hidden">
   <div className="flex whitespace-nowrap marquee-track">
