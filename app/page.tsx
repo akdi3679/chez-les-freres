@@ -14,15 +14,14 @@ export default function Home() {
     "Service rapide", "Équipe sympa", "Prix raisonnables", "100% Halal",
   ];
   const years = new Date().getFullYear() - brand.since;
-
   return (
     <>
       {/* ══════════════ HERO — more top/bottom padding + reliable image ══════════════ */}
 <section className="relative h-screen flex items-center overflow-hidden">
   <div className="absolute inset-0 z-0 bg-gradient-to-br from-surface via-bg to-bg">
-    <Image
-      src={signature[0].image}
-      alt=""
+   <Image
+      src={"https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1800&q=75&auto=format"}
+      alt="Tacos Chez Les Frères"
       fill
       sizes="100vw"
       className="object-cover opacity-60 animate-slow-zoom"
@@ -53,28 +52,28 @@ export default function Home() {
         </Button>
       </div>
 
-      <div className="flex flex-wrap gap-3">
-        {locations.map((loc) => (
-          <Link
-            key={loc.slug}
-            href={`/${loc.slug}`}
-            className="group flex items-center gap-3 px-5 py-3 rounded-2xl bg-surface/70 backdrop-blur-md border border-border hover:border-primary/60 transition-all duration-300"
-          >
-            <MapPin size={18} className="text-primary flex-shrink-0" />
-            <div>
-              <p className="font-bold text-sm leading-tight">{loc.city}</p>
-              <p className="text-xs text-muted">{loc.rating} · {loc.reviews}</p>
-            </div>
-            <ArrowRight size={15} className="text-muted group-hover:text-primary group-hover:translate-x-1 transition-all" />
-          </Link>
-        ))}
+      <div className="grid grid-cols-2 gap-3">
+  {locations.map((loc) => (
+    <Link
+      key={loc.slug}
+      href={`/${loc.slug}`}
+      className="group flex items-center gap-2 px-3 py-3 rounded-2xl bg-surface/70 backdrop-blur-md border border-border hover:border-primary/60 transition-all duration-300"
+    >
+      <MapPin size={16} className="text-primary flex-shrink-0" />
+      <div className="min-w-0">
+        <p className="font-bold text-sm leading-tight truncate">{loc.city}</p>
+        <p className="text-xs text-muted truncate">{loc.rating} · {loc.reviews}</p>
       </div>
+      <ArrowRight size={14} className="text-muted group-hover:text-primary group-hover:translate-x-1 transition-all ml-auto flex-shrink-0" />
+    </Link>
+  ))}
+</div>
     </div>
   </div>
 
-  {/* BADGE HALAL — en bas à droite, hors du flux de contenu */}
- {/* BADGE HALAL — visible seulement sur desktop */}
-<div className="hidden md:block absolute bottom-8 right-8 z-10 md:bottom-12 md:right-12">
+
+{/* Badge HALAL — dans le flux normal, visible partout, sans chevauchement */}
+<div className="mt-8 flex justify-start md:justify-end">
   <div className="inline-flex items-center gap-2 px-5 py-2 rounded-full bg-gold/15 backdrop-blur-md border border-gold/40">
     <Flame size={16} className="text-gold" />
     <span className="text-gold text-sm font-bold tracking-widest uppercase">
