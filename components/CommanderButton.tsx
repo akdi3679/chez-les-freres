@@ -12,7 +12,7 @@ const labels = [
 ];
 
 interface Props {
-  size?: "md" | "lg" | "xl";
+  size?: "sm" | "md" | "lg" | "xl";
   animated?: boolean;
 }
 
@@ -42,8 +42,8 @@ export default function CommanderButton({ size = "md", animated = true }: Props)
   }, [index, isPaused, animated]);
 
   const label = animated ? labels[index] : "Commander";
-
   const sizes = {
+    sm: "px-4 py-2 text-sm rounded-lg",
     md: "px-6 py-3 text-base rounded-xl",
     lg: "px-8 py-4 text-lg rounded-2xl",
     xl: "px-10 py-5 text-xl rounded-2xl",

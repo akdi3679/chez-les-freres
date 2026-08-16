@@ -35,6 +35,7 @@ export const locations = [
       { days: "Lundi – Samedi", time: "11h – 14h · 17h30 – 2h" },
       { days: "Dimanche", time: "Fermé" },
     ],
+    hoursNote: null, // ← AJOUTÉ
     delivery: "Livraison Uber Eats disponible",
     maps: "https://www.google.com/maps/search/?api=1&query=6+Rue+de+Paris+57000+Metz",
     since: 2013,
@@ -51,6 +52,7 @@ export const locations = [
     hours: [
       { days: "Lundi – Dimanche", time: "Horaires variables" },
     ],
+    hoursNote: "Horaires exacts à confirmer", // ← AJOUTÉ
     delivery: "À emporter · Livraison à confirmer",
     maps: "https://www.google.com/maps/search/?api=1&query=14+Rue+de+Chauvigny+57320+Bouzonville",
     since: 2023,

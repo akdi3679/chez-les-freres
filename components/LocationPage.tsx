@@ -18,14 +18,14 @@ export default function LocationPage({ slug }: { slug: "metz" | "bouzonville" })
 
               {/* ✅ FIXED: map the hours array instead of rendering the object */}
               <div className="flex items-start gap-3">
-                <Clock className="text-primary flex-shrink-0 mt-1" />
-                <div>
-                  {l.hours.map((h, i) => (
-                    <p key={i}>{h.days} · {h.time}</p>
-                  ))}
-                  {l.hoursNote && <p className="text-gold text-sm">· {l.hoursNote}</p>}
-                </div>
-              </div>
+  <Clock className="text-primary flex-shrink-0 mt-1" />
+  <div>
+    {l.hours.map((h, i) => (
+      <p key={i}>{h.days} · {h.time}</p>
+    ))}
+    {l.hoursNote && <p className="text-gold text-sm">· {l.hoursNote}</p>}
+  </div>
+</div>
 
               <p className="flex items-center gap-3">
                 <Phone className="text-primary flex-shrink-0" />

@@ -17,7 +17,7 @@ export default function Commander() {
                   <Phone className="text-flame" /><div><p className="font-bold text-sm">À emporter — appeler</p><p className="text-muted text-sm">{l.phoneDisplay}</p></div>
                 </a>
                 {l.slug === "metz" ? (
-                  <a href={brand.ubereatsMetz} target="_blank" className="flex items-center gap-4 p-4 rounded-xl bg-flame text-bg">
+                  <a href={brand.ordering.ubereatsMetz} target="_blank" className="flex items-center gap-4 p-4 rounded-xl bg-flame text-bg">
                     <Bike /><div><p className="font-bold text-sm">Livraison Uber Eats</p><p className="text-sm opacity-90">Commander en ligne</p></div>
                   </a>
                 ) : (

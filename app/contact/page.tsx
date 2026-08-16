@@ -15,7 +15,7 @@ export default function Contact() {
             </div>
           ))}
         </div>
-        <a href={brand.instagram} target="_blank" className="inline-block mt-8 text-flame font-bold">Instagram →</a>
+        <a href={brand.social.instagram} target="_blank" className="inline-block mt-8 text-flame font-bold">Instagram →</a>
       </Section>
     </div>
   );
