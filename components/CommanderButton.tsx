@@ -3,13 +3,7 @@ import { useState, useEffect } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 
-const labels = [
-  "Commander",
-  "Commander tacos",
-  "Commander sandwich",
-  "Commander kebab",
-  "Commander burger",
-];
+const items = ["tacos", "sandwich", "kebab", "burger"];
 
 interface Props {
   size?: "sm" | "md" | "lg" | "xl";
@@ -17,7 +11,7 @@ interface Props {
 }
 
 export default function CommanderButton({ size = "md", animated = true }: Props) {
-  const [index, setIndex] = useState(0);
+  const [itemIndex, setItemIndex] = useState(-1); // -1 = juste "Commander"
   const [isPaused, setIsPaused] = useState(false);
 
   useEffect(() => {
@@ -25,29 +19,28 @@ export default function CommanderButton({ size = "md", animated = true }: Props)
     let timer: ReturnType<typeof setTimeout>;
 
     if (isPaused) {
-      // After completing the full cycle → wait 40s before restarting
       timer = setTimeout(() => setIsPaused(false), 40000);
     } else {
-      // Each item shows for 2 seconds
       timer = setTimeout(() => {
-        if (index === labels.length - 1) {
-          setIndex(0);
+        if (itemIndex === items.length - 1) {
+          setItemIndex(-1); // retour à juste "Commander"
           setIsPaused(true);
         } else {
-          setIndex(index + 1);
+          setItemIndex(itemIndex + 1);
         }
       }, 2000);
     }
     return () => clearTimeout(timer);
-  }, [index, isPaused, animated]);
+  }, [itemIndex, isPaused, animated]);
 
-  const label = animated ? labels[index] : "Commander";
   const sizes = {
     sm: "px-4 py-2 text-sm rounded-lg",
     md: "px-6 py-3 text-base rounded-xl",
     lg: "px-8 py-4 text-lg rounded-2xl",
     xl: "px-10 py-5 text-xl rounded-2xl",
   };
+
+  const currentItem = itemIndex >= 0 ? items[itemIndex] : null;
 
   return (
     <Link
@@ -60,13 +53,18 @@ export default function CommanderButton({ size = "md", animated = true }: Props)
         ${sizes[size]}
       `}
     >
-      {animated ? (
+      {/* "Commander" reste statique, aucune animation */}
+      <span className="whitespace-nowrap">Commander</span>
+
+      {/* Seul l'item du menu apparaît avec slide */}
+      {animated && currentItem && (
         <span className="inline-flex overflow-hidden">
-          <span key={index} className="commander-slide whitespace-nowrap">{label}</span>
+          <span key={itemIndex} className="commander-slide whitespace-nowrap">
+            {currentItem}
+          </span>
         </span>
-      ) : (
-        <span className="whitespace-nowrap">{label}</span>
       )}
+
       <ArrowRight size={20} className="flex-shrink-0" />
     </Link>
   );

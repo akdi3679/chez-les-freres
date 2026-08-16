@@ -77,7 +77,9 @@ h1, h2, h3, h4, h5, h6 {
   to { transform: translateX(-50%); }
 }
 .marquee-track {
-  animation: marquee 50s linear infinite;
+  animation-name: marquee;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
   will-change: transform;
 }
 /* Slow zoom on hero image */

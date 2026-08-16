@@ -6,7 +6,7 @@ import CountUp from "@/components/CountUp";
 import { brand, locations, signature } from "@/data/content";
 import { MapPin, Phone, Star, ArrowRight, Clock, Flame, Zap, Instagram } from "lucide-react";
 import FireCanvas from "@/components/FireCanvas";
-const HERO_IMAGE = "https://images.unsplash.com/photo-1568901346375-23c9450c58cd?w=1800&q=75&auto=format";
+import Marquee from "@/components/Marquee";
 
 export default function Home() {
   const marqueeItems = [
@@ -92,19 +92,15 @@ export default function Home() {
   </div>
 </section>
       {/* ══════════════ INFINITE MARQUEE ══════════════ */}
-    <div className="border-y border-border bg-primary py-4 overflow-hidden">
-  <div className="flex whitespace-nowrap marquee-track">
-    {[0, 1, 2, 3].map((half) => (
-      <div key={half} className="flex items-center gap-10 pr-10 flex-shrink-0">
-        {marqueeItems.map((item, i) => (
-          <span key={i} className="flex items-center gap-3 text-bg font-bold text-lg uppercase tracking-wide">
-            {item}
-            <Flame size={18} className="text-bg/60" />
-          </span>
-        ))}
-      </div>
+   <div className="border-y border-border bg-primary py-4 overflow-hidden">
+  <Marquee speed={60}>
+    {marqueeItems.map((item, i) => (
+      <span key={i} className="flex items-center gap-3 text-bg font-bold text-lg uppercase tracking-wide">
+        {item}
+        <Flame size={18} className="text-bg/60" />
+      </span>
     ))}
-  </div>
+  </Marquee>
 </div>
 
       {/* ══════════════ COUNT-UP NUMBERS ══════════════ */}
